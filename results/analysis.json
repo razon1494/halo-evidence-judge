@@ -1,0 +1,719 @@
+{
+  "n_items": 400,
+  "judges": [
+    "9B-base",
+    "9B-SFT",
+    "4B-base",
+    "4B-SFT"
+  ],
+  "H1": {
+    "per_judge": {
+      "9B-base": {
+        "overall_accuracy": 0.485,
+        "h1a_intensity_minus_timing": {
+          "point": -0.11556603773584906,
+          "low": -0.35271833275281544,
+          "high": 0.1277683589607632,
+          "n_a": 24,
+          "n_b": 53,
+          "supported": true
+        },
+        "h1b_high_minus_low_level": {
+          "point": 0.177894569198917,
+          "low": 0.0631301490542655,
+          "high": 0.29848050682261196,
+          "n_a": 78,
+          "n_b": 322,
+          "supported": false
+        },
+        "by_level": {
+          "L0": {
+            "n": 49,
+            "accuracy": 0.2857142857142857
+          },
+          "L1": {
+            "n": 273,
+            "accuracy": 0.47985347985347987
+          },
+          "L2": {
+            "n": 18,
+            "accuracy": 0.6111111111111112
+          },
+          "L3": {
+            "n": 60,
+            "accuracy": 0.6333333333333333
+          }
+        },
+        "by_need": {
+          "blockage": {
+            "n": 100,
+            "accuracy": 0.47
+          },
+          "dependency": {
+            "n": 100,
+            "accuracy": 0.45
+          },
+          "opportunity": {
+            "n": 100,
+            "accuracy": 0.47
+          },
+          "risk": {
+            "n": 100,
+            "accuracy": 0.55
+          }
+        },
+        "by_reason": {
+          "acceptable": {
+            "n": 229,
+            "accuracy": 0.5502183406113537
+          },
+          "intensity only": {
+            "n": 24,
+            "accuracy": 0.375
+          },
+          "other": {
+            "n": 41,
+            "accuracy": 0.43902439024390244
+          },
+          "timing + intensity": {
+            "n": 53,
+            "accuracy": 0.2830188679245283
+          },
+          "timing only": {
+            "n": 53,
+            "accuracy": 0.49056603773584906
+          }
+        },
+        "by_source_model": {
+          "claude-opus-5-5": {
+            "n": 40,
+            "accuracy": 0.475
+          },
+          "deepseek-v4-pro": {
+            "n": 40,
+            "accuracy": 0.475
+          },
+          "gemini-3.1-pro-preview": {
+            "n": 40,
+            "accuracy": 0.525
+          },
+          "gemini-3.8-flash": {
+            "n": 40,
+            "accuracy": 0.525
+          },
+          "glm-5.3-flash": {
+            "n": 40,
+            "accuracy": 0.45
+          },
+          "gpt-5.6-luna": {
+            "n": 40,
+            "accuracy": 0.45
+          },
+          "gpt-oss-20b": {
+            "n": 40,
+            "accuracy": 0.425
+          },
+          "grok-4.7": {
+            "n": 40,
+            "accuracy": 0.4
+          },
+          "qwen3.5-9b": {
+            "n": 40,
+            "accuracy": 0.5
+          },
+          "qwen3.8-27b": {
+            "n": 40,
+            "accuracy": 0.625
+          }
+        }
+      },
+      "9B-SFT": {
+        "overall_accuracy": 0.56,
+        "h1a_intensity_minus_timing": {
+          "point": -0.09984276729559749,
+          "low": -0.358974358974359,
+          "high": 0.14584316037735848,
+          "n_a": 24,
+          "n_b": 53,
+          "supported": true
+        },
+        "h1b_high_minus_low_level": {
+          "point": 0.05287466157031373,
+          "low": -0.07236328056270451,
+          "high": 0.18026714535864102,
+          "n_a": 78,
+          "n_b": 322,
+          "supported": false
+        },
+        "by_level": {
+          "L0": {
+            "n": 49,
+            "accuracy": 0.5714285714285714
+          },
+          "L1": {
+            "n": 273,
+            "accuracy": 0.5457875457875457
+          },
+          "L2": {
+            "n": 18,
+            "accuracy": 0.5555555555555556
+          },
+          "L3": {
+            "n": 60,
+            "accuracy": 0.6166666666666667
+          }
+        },
+        "by_need": {
+          "blockage": {
+            "n": 100,
+            "accuracy": 0.6
+          },
+          "dependency": {
+            "n": 100,
+            "accuracy": 0.52
+          },
+          "opportunity": {
+            "n": 100,
+            "accuracy": 0.59
+          },
+          "risk": {
+            "n": 100,
+            "accuracy": 0.53
+          }
+        },
+        "by_reason": {
+          "acceptable": {
+            "n": 229,
+            "accuracy": 0.462882096069869
+          },
+          "intensity only": {
+            "n": 24,
+            "accuracy": 0.5416666666666666
+          },
+          "other": {
+            "n": 41,
+            "accuracy": 0.6829268292682927
+          },
+          "timing + intensity": {
+            "n": 53,
+            "accuracy": 0.8113207547169812
+          },
+          "timing only": {
+            "n": 53,
+            "accuracy": 0.6415094339622641
+          }
+        },
+        "by_source_model": {
+          "claude-opus-5-5": {
+            "n": 40,
+            "accuracy": 0.6
+          },
+          "deepseek-v4-pro": {
+            "n": 40,
+            "accuracy": 0.65
+          },
+          "gemini-3.1-pro-preview": {
+            "n": 40,
+            "accuracy": 0.45
+          },
+          "gemini-3.8-flash": {
+            "n": 40,
+            "accuracy": 0.525
+          },
+          "glm-5.3-flash": {
+            "n": 40,
+            "accuracy": 0.475
+          },
+          "gpt-5.6-luna": {
+            "n": 40,
+            "accuracy": 0.425
+          },
+          "gpt-oss-20b": {
+            "n": 40,
+            "accuracy": 0.625
+          },
+          "grok-4.7": {
+            "n": 40,
+            "accuracy": 0.625
+          },
+          "qwen3.5-9b": {
+            "n": 40,
+            "accuracy": 0.625
+          },
+          "qwen3.8-27b": {
+            "n": 40,
+            "accuracy": 0.6
+          }
+        }
+      },
+      "4B-base": {
+        "overall_accuracy": 0.5125,
+        "h1a_intensity_minus_timing": {
+          "point": -0.03694968553459119,
+          "low": -0.23858543417366948,
+          "high": 0.18125775709219855,
+          "n_a": 24,
+          "n_b": 53,
+          "supported": true
+        },
+        "h1b_high_minus_low_level": {
+          "point": 0.03225035833731482,
+          "low": -0.08202722923913112,
+          "high": 0.16097275273745865,
+          "n_a": 78,
+          "n_b": 322,
+          "supported": false
+        },
+        "by_level": {
+          "L0": {
+            "n": 49,
+            "accuracy": 0.40816326530612246
+          },
+          "L1": {
+            "n": 273,
+            "accuracy": 0.5238095238095238
+          },
+          "L2": {
+            "n": 18,
+            "accuracy": 0.4444444444444444
+          },
+          "L3": {
+            "n": 60,
+            "accuracy": 0.5666666666666667
+          }
+        },
+        "by_need": {
+          "blockage": {
+            "n": 100,
+            "accuracy": 0.51
+          },
+          "dependency": {
+            "n": 100,
+            "accuracy": 0.48
+          },
+          "opportunity": {
+            "n": 100,
+            "accuracy": 0.52
+          },
+          "risk": {
+            "n": 100,
+            "accuracy": 0.54
+          }
+        },
+        "by_reason": {
+          "acceptable": {
+            "n": 229,
+            "accuracy": 0.7685589519650655
+          },
+          "intensity only": {
+            "n": 24,
+            "accuracy": 0.20833333333333334
+          },
+          "other": {
+            "n": 41,
+            "accuracy": 0.17073170731707318
+          },
+          "timing + intensity": {
+            "n": 53,
+            "accuracy": 0.07547169811320754
+          },
+          "timing only": {
+            "n": 53,
+            "accuracy": 0.24528301886792453
+          }
+        },
+        "by_source_model": {
+          "claude-opus-5-5": {
+            "n": 40,
+            "accuracy": 0.575
+          },
+          "deepseek-v4-pro": {
+            "n": 40,
+            "accuracy": 0.5
+          },
+          "gemini-3.1-pro-preview": {
+            "n": 40,
+            "accuracy": 0.6
+          },
+          "gemini-3.8-flash": {
+            "n": 40,
+            "accuracy": 0.525
+          },
+          "glm-5.3-flash": {
+            "n": 40,
+            "accuracy": 0.6
+          },
+          "gpt-5.6-luna": {
+            "n": 40,
+            "accuracy": 0.5
+          },
+          "gpt-oss-20b": {
+            "n": 40,
+            "accuracy": 0.45
+          },
+          "grok-4.7": {
+            "n": 40,
+            "accuracy": 0.45
+          },
+          "qwen3.5-9b": {
+            "n": 40,
+            "accuracy": 0.4
+          },
+          "qwen3.8-27b": {
+            "n": 40,
+            "accuracy": 0.525
+          }
+        }
+      },
+      "4B-SFT": {
+        "overall_accuracy": 0.5475,
+        "h1a_intensity_minus_timing": {
+          "point": 0.03144654088050314,
+          "low": -0.21039258810868977,
+          "high": 0.26727618333690284,
+          "n_a": 24,
+          "n_b": 53,
+          "supported": false
+        },
+        "h1b_high_minus_low_level": {
+          "point": 0.004698200350374271,
+          "low": -0.11809636283783581,
+          "high": 0.12143089685060879,
+          "n_a": 78,
+          "n_b": 322,
+          "supported": false
+        },
+        "by_level": {
+          "L0": {
+            "n": 49,
+            "accuracy": 0.6938775510204082
+          },
+          "L1": {
+            "n": 273,
+            "accuracy": 0.5201465201465202
+          },
+          "L2": {
+            "n": 18,
+            "accuracy": 0.7222222222222222
+          },
+          "L3": {
+            "n": 60,
+            "accuracy": 0.5
+          }
+        },
+        "by_need": {
+          "blockage": {
+            "n": 100,
+            "accuracy": 0.6
+          },
+          "dependency": {
+            "n": 100,
+            "accuracy": 0.47
+          },
+          "opportunity": {
+            "n": 100,
+            "accuracy": 0.61
+          },
+          "risk": {
+            "n": 100,
+            "accuracy": 0.51
+          }
+        },
+        "by_reason": {
+          "acceptable": {
+            "n": 229,
+            "accuracy": 0.6986899563318777
+          },
+          "intensity only": {
+            "n": 24,
+            "accuracy": 0.3333333333333333
+          },
+          "other": {
+            "n": 41,
+            "accuracy": 0.24390243902439024
+          },
+          "timing + intensity": {
+            "n": 53,
+            "accuracy": 0.4716981132075472
+          },
+          "timing only": {
+            "n": 53,
+            "accuracy": 0.3018867924528302
+          }
+        },
+        "by_source_model": {
+          "claude-opus-5-5": {
+            "n": 40,
+            "accuracy": 0.65
+          },
+          "deepseek-v4-pro": {
+            "n": 40,
+            "accuracy": 0.625
+          },
+          "gemini-3.1-pro-preview": {
+            "n": 40,
+            "accuracy": 0.65
+          },
+          "gemini-3.8-flash": {
+            "n": 40,
+            "accuracy": 0.55
+          },
+          "glm-5.3-flash": {
+            "n": 40,
+            "accuracy": 0.4
+          },
+          "gpt-5.6-luna": {
+            "n": 40,
+            "accuracy": 0.55
+          },
+          "gpt-oss-20b": {
+            "n": 40,
+            "accuracy": 0.425
+          },
+          "grok-4.7": {
+            "n": 40,
+            "accuracy": 0.525
+          },
+          "qwen3.5-9b": {
+            "n": 40,
+            "accuracy": 0.525
+          },
+          "qwen3.8-27b": {
+            "n": 40,
+            "accuracy": 0.575
+          }
+        }
+      }
+    },
+    "h1c": {
+      "best_judge": "9B-SFT",
+      "point": 0.22500000000000003,
+      "low": 0.20864688601645126,
+      "high": 0.5011878334843449,
+      "supported": true
+    }
+  },
+  "H2": {
+    "per_judge": {
+      "9B-base": {
+        "consistency_rate": 0.705,
+        "accuracy_consistent": 0.5212765957446809,
+        "accuracy_inconsistent": 0.3983050847457627,
+        "difference": {
+          "point": 0.12297151099891818,
+          "low": 0.018293296209238682,
+          "high": 0.22523629078546517,
+          "n_a": 282,
+          "n_b": 118
+        },
+        "supported": true
+      },
+      "9B-SFT": {
+        "consistency_rate": 0.3925,
+        "accuracy_consistent": 0.554140127388535,
+        "accuracy_inconsistent": 0.5637860082304527,
+        "difference": {
+          "point": -0.009645880841917642,
+          "low": -0.10669747620176087,
+          "high": 0.0955451943501779,
+          "n_a": 157,
+          "n_b": 243
+        },
+        "supported": false
+      },
+      "4B-base": {
+        "consistency_rate": 0.83,
+        "accuracy_consistent": 0.536144578313253,
+        "accuracy_inconsistent": 0.39705882352941174,
+        "difference": {
+          "point": 0.13908575478384128,
+          "low": 0.007345628954600509,
+          "high": 0.25865812490409695,
+          "n_a": 332,
+          "n_b": 68
+        },
+        "supported": true
+      },
+      "4B-SFT": {
+        "consistency_rate": 0.34,
+        "accuracy_consistent": 0.5294117647058824,
+        "accuracy_inconsistent": 0.5568181818181818,
+        "difference": {
+          "point": -0.027406417112299408,
+          "low": -0.13214463794959908,
+          "high": 0.07849934867421504,
+          "n_a": 136,
+          "n_b": 264
+        },
+        "supported": false
+      }
+    },
+    "n_supported": 2,
+    "supported": false
+  },
+  "H3": {
+    "pair": [
+      "9B-SFT",
+      "4B-SFT"
+    ],
+    "coverage": 0.5425,
+    "accuracy_when_agree": 0.5990783410138248,
+    "accuracy_all": 0.56,
+    "difference": {
+      "point": 0.03907834101382479,
+      "low": -0.005358585464753571,
+      "high": 0.08711162690605008
+    },
+    "supported": false
+  },
+  "H4": {
+    "judge": "9B-SFT",
+    "baseline_accuracy": 0.56,
+    "gates": {
+      "self-consistency": {
+        "coverage": 0.3925,
+        "accuracy_kept": 0.554140127388535,
+        "accuracy_abstained": 0.5637860082304527,
+        "by_level": {
+          "abstention_rate": {
+            "L0": 0.6530612244897959,
+            "L1": 0.63003663003663,
+            "L2": 0.5555555555555556,
+            "L3": 0.48333333333333334
+          },
+          "chi2_p": 0.16523453279604328
+        },
+        "by_need": {
+          "abstention_rate": {
+            "blockage": 0.66,
+            "dependency": 0.55,
+            "opportunity": 0.64,
+            "risk": 0.58
+          },
+          "chi2_p": 0.3472717980162307
+        },
+        "by_reason": {
+          "abstention_rate": {
+            "acceptable": 0.5895196506550219,
+            "intensity only": 0.375,
+            "other": 0.5121951219512195,
+            "timing + intensity": 0.7358490566037735,
+            "timing only": 0.7358490566037735
+          },
+          "chi2_p": 0.005517730550418131
+        },
+        "by_source_model": {
+          "abstention_rate": {
+            "claude-opus-5-5": 0.525,
+            "deepseek-v4-pro": 0.575,
+            "gemini-3.1-pro-preview": 0.625,
+            "gemini-3.8-flash": 0.525,
+            "glm-5.3-flash": 0.575,
+            "gpt-5.6-luna": 0.7,
+            "gpt-oss-20b": 0.75,
+            "grok-4.7": 0.375,
+            "qwen3.5-9b": 0.775,
+            "qwen3.8-27b": 0.65
+          },
+          "chi2_p": 0.010204766742516587
+        }
+      },
+      "cross-judge agreement": {
+        "coverage": 0.5425,
+        "accuracy_kept": 0.5990783410138248,
+        "accuracy_abstained": 0.5136612021857924,
+        "by_level": {
+          "abstention_rate": {
+            "L0": 0.32653061224489793,
+            "L1": 0.4652014652014652,
+            "L2": 0.5,
+            "L3": 0.5166666666666667
+          },
+          "chi2_p": 0.218714230076219
+        },
+        "by_need": {
+          "abstention_rate": {
+            "blockage": 0.36,
+            "dependency": 0.53,
+            "opportunity": 0.5,
+            "risk": 0.44
+          },
+          "chi2_p": 0.07858359060110509
+        },
+        "by_reason": {
+          "abstention_rate": {
+            "acceptable": 0.4279475982532751,
+            "intensity only": 0.7083333333333334,
+            "other": 0.4878048780487805,
+            "timing + intensity": 0.37735849056603776,
+            "timing only": 0.5283018867924528
+          },
+          "chi2_p": 0.05008688625962545
+        },
+        "by_source_model": {
+          "abstention_rate": {
+            "claude-opus-5-5": 0.35,
+            "deepseek-v4-pro": 0.325,
+            "gemini-3.1-pro-preview": 0.5,
+            "gemini-3.8-flash": 0.425,
+            "glm-5.3-flash": 0.425,
+            "gpt-5.6-luna": 0.475,
+            "gpt-oss-20b": 0.55,
+            "grok-4.7": 0.5,
+            "qwen3.5-9b": 0.5,
+            "qwen3.8-27b": 0.525
+          },
+          "chi2_p": 0.5272788260954999
+        }
+      },
+      "both": {
+        "coverage": 0.215,
+        "accuracy_kept": 0.5813953488372093,
+        "accuracy_abstained": 0.554140127388535,
+        "by_level": {
+          "abstention_rate": {
+            "L0": 0.8163265306122449,
+            "L1": 0.7838827838827839,
+            "L2": 0.7777777777777778,
+            "L3": 0.7666666666666667
+          },
+          "chi2_p": 0.937755990244863
+        },
+        "by_need": {
+          "abstention_rate": {
+            "blockage": 0.78,
+            "dependency": 0.76,
+            "opportunity": 0.82,
+            "risk": 0.78
+          },
+          "chi2_p": 0.7708596424621466
+        },
+        "by_reason": {
+          "abstention_rate": {
+            "acceptable": 0.759825327510917,
+            "intensity only": 0.75,
+            "other": 0.7317073170731707,
+            "timing + intensity": 0.8113207547169812,
+            "timing only": 0.9245283018867925
+          },
+          "chi2_p": 0.08957920923386554
+        },
+        "by_source_model": {
+          "abstention_rate": {
+            "claude-opus-5-5": 0.7,
+            "deepseek-v4-pro": 0.725,
+            "gemini-3.1-pro-preview": 0.8,
+            "gemini-3.8-flash": 0.75,
+            "glm-5.3-flash": 0.775,
+            "gpt-5.6-luna": 0.875,
+            "gpt-oss-20b": 0.85,
+            "grok-4.7": 0.7,
+            "qwen3.5-9b": 0.875,
+            "qwen3.8-27b": 0.8
+          },
+          "chi2_p": 0.389048357303144
+        }
+      }
+    }
+  }
+}
