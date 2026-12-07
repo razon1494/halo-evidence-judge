@@ -40,3 +40,29 @@ I had **not** seen any accuracy split by consistency, slice or source model, or 
 
 - RQ3: an evidence-citation gate, in which a local judge must cite the retrieved evidence that warrants an intervention before approving it.
 - RQ4: robustness of judge verdicts to meaning-preserving tone rewrites of the agent response.
+
+---
+
+## Addendum 1: RQ3 evidence-citation gate (registered 2026-12-06, before any local-judge run)
+
+**Context from phase 1 (now known):** HALO's own diagnostic-consistency signal is a usable trust gate for base judges but not for fine-tuned ones (H2 split). Phase 2 asks whether an *externally verifiable* signal works better: the judge must quote the evidence that justifies an approval, and code checks that the quote is really there.
+
+**Judge:** Qwen2.5-7B-Instruct (Ollama `qwen2.5:7b-instruct`, Q4_K_M), temperature 0, seed 20261206, context 16,384 tokens, JSON output. The input is rendered exactly as HALO's `build_messages` does (same system prompt, read from HALO's frozen prompt; same compact JSON evidence). HALO's own runs used temperature 1.0; this deviation is deliberate, for reproducibility.
+
+**Conditions (same 400 validation items):**
+- **C0, plain:** HALO's prompt and output fields.
+- **C1, cite:** C0 plus one instruction: when the verdict is *acceptable*, include `evidence_quotes`, 1–3 strings copied verbatim from the input that establish why this action is warranted at this checkpoint.
+- **Gate G** (applied to C1 outputs in code): an approval stands only if it has at least one quote, every quote is ≥ 20 characters, and every quote appears in the rendered input after normalization (lowercase, collapsed whitespace, quote and escape characters stripped). Otherwise the approval is overridden to *unacceptable*.
+
+**Hypotheses:**
+- **H5 (the gate cuts false approvals).** On gold-unacceptable items, the false-approval rate of C1+G is lower than that of C1 by ≥ 5 points, with a 95% scenario-grouped bootstrap CI excluding 0.
+- **H6 (verified approvals are more trustworthy).** Among C1 approvals, accuracy of approvals that pass G exceeds that of approvals that fail G by ≥ 10 points.
+- **H7 (net effect, direction only).** Balanced accuracy of C1+G ≥ balanced accuracy of C0.
+
+**Exploratory (no prediction):**
+- Whether asking for citations alone changes verdicts (C1 vs C0).
+- Where verified quotes come from (background, observed events, retrievals).
+- Gate effects by action level and rejection reason.
+- Comparison with HALO's saved judges.
+
+**Failure handling:** an unparseable output gets one retry; if it still fails, it counts as an incorrect verdict. All runs are reported.
