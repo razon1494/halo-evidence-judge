@@ -7,3 +7,4 @@ data/
 *.jsonl.gz
 .env
 *.log
+*.stackdump

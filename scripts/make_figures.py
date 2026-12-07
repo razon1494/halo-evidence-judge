@@ -67,15 +67,19 @@ def fig_leniency(data):
     on_acc = [per[j]["by_reason"]["acceptable"]["accuracy"] for j in JUDGES]
     on_unacc = [(per[j]["overall_accuracy"] * N_ITEMS - a * N_ACCEPTABLE) / (N_ITEMS - N_ACCEPTABLE)
                 for j, a in zip(JUDGES, on_acc)]
-    fig, ax = plt.subplots(figsize=(7.2, 3.2))
-    fig.subplots_adjust(left=0.13, right=0.96, top=0.72, bottom=0.18)
+    approve = [(a * N_ACCEPTABLE + (1 - u) * (N_ITEMS - N_ACCEPTABLE)) / N_ITEMS for a, u in zip(on_acc, on_unacc)]
+    fig, ax = plt.subplots(figsize=(7.2, 3.3))
+    fig.subplots_adjust(left=0.13, right=0.82, top=0.70, bottom=0.18)
     dumbbell(ax, JUDGES, on_acc, on_unacc, ["Gold acceptable (n=229)", "Gold unacceptable (n=171)"], [BLUE, ORANGE])
+    ax.text(1.03, -0.62, "approves", transform=ax.get_yaxis_transform(), fontsize=8.5, color=INK_2, fontweight="bold")
+    for y, rate in enumerate(approve):
+        ax.text(1.03, y, f"{rate:.0%}", transform=ax.get_yaxis_transform(), va="center", fontsize=9, color=INK)
     ax.set_xlim(0, 1)
     ax.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0))
     ax.set_xlabel("Share of items the judge got right")
     ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, frameon=False, fontsize=9)
-    title(fig, "Base judges approve too much; fine-tuned judges reject too much",
-          "Similar overall accuracy (0.49-0.56) hides opposite failure modes")
+    title(fig, "Similar accuracy, very different biases",
+          "Approval rates run from 40% to 80% (humans approve 57%); fine-tuning made both judges stricter")
     fig.savefig(FIGURES / "fig2_leniency.png")
     plt.close(fig)
 
