@@ -20,9 +20,28 @@ def compact_json(value: Any) -> str:
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
 
 
+def _load_frozen(halo_dir: Path) -> dict:
+    return json.loads((halo_dir / FROZEN_PROMPT_PATH).read_text(encoding="utf-8"))
+
+
 def load_system_prompt(halo_dir: Path) -> str:
-    frozen = json.loads((halo_dir / FROZEN_PROMPT_PATH).read_text(encoding="utf-8"))
-    return "\n".join(message["content"] for message in frozen["system_messages"])
+    return "\n".join(message["content"] for message in _load_frozen(halo_dir)["system_messages"])
+
+
+def load_halo_schema(halo_dir: Path) -> dict:
+    return _load_frozen(halo_dir)["schema"]
+
+
+def output_schema(halo_schema: Mapping[str, Any], cite: bool) -> dict:
+    """HALO's output schema; for C1 it also requires evidence_quotes (decoding enforces presence, not content)."""
+    if not cite:
+        return dict(halo_schema)
+    quotes = {"type": "array", "items": {"type": "string"}, "maxItems": 3}
+    return {
+        **halo_schema,
+        "required": [*halo_schema["required"], "evidence_quotes"],
+        "properties": {**halo_schema["properties"], "evidence_quotes": quotes},
+    }
 
 
 def render_evidence(input_context: Mapping[str, Any]) -> str:
@@ -45,3 +64,8 @@ def render_evidence(input_context: Mapping[str, Any]) -> str:
 def build_messages(system_prompt: str, input_context: Mapping[str, Any], cite: bool) -> list[dict]:
     system = system_prompt + (CITATION_INSTRUCTION if cite else "")
     return [{"role": "system", "content": system}, {"role": "user", "content": render_evidence(input_context)}]
+
+
+def render_without_action(input_context: Mapping[str, Any]) -> str:
+    """Evidence the judge may cite under G-strict: everything except the candidate action being judged."""
+    return render_evidence({**input_context, "candidate_action": None})

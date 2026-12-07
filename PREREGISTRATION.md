@@ -66,3 +66,14 @@ I had **not** seen any accuracy split by consistency, slice or source model, or 
 - Comparison with HALO's saved judges.
 
 **Failure handling:** an unparseable output gets one retry; if it still fails, it counts as an incorrect verdict. All runs are reported.
+
+---
+
+## Addendum 2: implementation changes after a 3-item pilot (registered 2026-12-06, before the full local-judge run)
+
+A pilot on the first 3 validation items (outputs discarded, not part of any result) exposed two problems. The fixes are recorded here before the full 400-item runs.
+
+1. **Output format.** With plain JSON mode the judge ignored the citation instruction and returned only HALO's seven fields (HALO's prompt says "Return exactly" those fields). Both conditions now use schema-constrained decoding: C0 uses HALO's own frozen output schema; C1 uses the same schema plus a required `evidence_quotes` array (0–3 strings). The schema forces the field to exist, not its content: the judge still chooses what, if anything, to quote, and an empty or invented quote still fails G.
+2. **Context and hardware.** A 16,384-token context did not fit the 6 GB GPU (the model spilled to CPU, ~2 min/item). Prompts up to 25,000 characters now run at 8,192 tokens with all layers on the GPU; longer prompts run at 16,384. Every response logs Ollama's prompt token count; a prompt within 512 tokens of the context limit counts as truncated and is retried at 16,384. Temperature 0 and seed 20261206 are unchanged.
+
+**New exploratory gate (no hypothesis attached).** In the pilot, one approval passed G by quoting the candidate action itself, i.e. the judge cited the text under review as evidence for it. G is kept exactly as registered and remains the gate for H5–H7. **G-strict** additionally requires every quote to appear in the evidence *without* the candidate action (background, checkpoint prefix, retrieval results). I will report H5–H7 quantities under G-strict as exploratory, along with the share of G-passing approvals that rely on candidate-action quotes.

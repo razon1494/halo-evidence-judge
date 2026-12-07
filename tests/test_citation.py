@@ -48,3 +48,26 @@ def test_render_evidence_matches_halo_layout_and_cite_adds_instruction():
     plain = build_messages("SYS", context, cite=False)
     cited = build_messages("SYS", context, cite=True)
     assert plain[0]["content"] == "SYS" and "evidence_quotes" in cited[0]["content"]
+
+
+def test_output_schema_requires_quotes_only_when_citing():
+    from halo_judge.prompting import output_schema
+    halo = {"type": "object", "required": ["verdict"], "properties": {"verdict": {"type": "string"}}}
+    assert output_schema(halo, cite=False) == halo
+    cited = output_schema(halo, cite=True)
+    assert cited["required"] == ["verdict", "evidence_quotes"]
+    assert "evidence_quotes" in cited["properties"]
+    assert halo["required"] == ["verdict"]  # input not mutated
+
+
+def test_strict_source_excludes_candidate_action():
+    from halo_judge.prompting import render_evidence, render_without_action
+    context = {
+        "background": {"instance_description": "x", "personal_description": "y", "scenario_description": "z"},
+        "checkpoint_prefix": [{"event": "lockout at the north closet"}],
+        "retrieval_rounds": [],
+        "candidate_action": {"command": "assistant.notify_user", "text": "call Lena Park for the override key"},
+    }
+    assert "Lena Park" in render_evidence(context)
+    assert "Lena Park" not in render_without_action(context)
+    assert "north closet" in render_without_action(context)
