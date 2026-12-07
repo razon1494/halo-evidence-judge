@@ -6,3 +6,4 @@ data/
 *.jsonl
 *.jsonl.gz
 .env
+*.log
