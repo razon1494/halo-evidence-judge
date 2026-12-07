@@ -1,0 +1,223 @@
+{
+  "n_items": 400,
+  "conditions": {
+    "C0": {
+      "accuracy": 0.53,
+      "balanced_accuracy": 0.47695293546821926,
+      "approval_rate": 0.8625,
+      "false_approval_rate": 0.8888888888888888,
+      "failed": 0
+    },
+    "C1": {
+      "accuracy": 0.5675,
+      "balanced_accuracy": 0.5000766107408259,
+      "approval_rate": 0.965,
+      "false_approval_rate": 0.9649122807017544,
+      "failed": 0
+    },
+    "C1+G": {
+      "accuracy": 0.52,
+      "balanced_accuracy": 0.48747414387497123,
+      "approval_rate": 0.7225,
+      "false_approval_rate": 0.7368421052631579,
+      "failed": 0
+    },
+    "C1+G-strict": {
+      "accuracy": 0.4625,
+      "balanced_accuracy": 0.4935391608570188,
+      "approval_rate": 0.285,
+      "false_approval_rate": 0.29239766081871343,
+      "failed": 0
+    }
+  },
+  "registered_gate_G": {
+    "pass_rate_among_approvals": 0.7487046632124352,
+    "H5": {
+      "reduction": {
+        "point": 0.22807017543859653,
+        "low": 0.16860301802978842,
+        "high": 0.2899408284023669
+      },
+      "supported": true
+    },
+    "H6": {
+      "gap": {
+        "point": -0.033924303499447084,
+        "low": -0.14423899570806284,
+        "high": 0.08050127182205978,
+        "n_a": 289,
+        "n_b": 97
+      },
+      "supported": false
+    },
+    "H7": {
+      "difference": {
+        "point": 0.01052120840675197,
+        "low": -0.03764188366181168,
+        "high": 0.0589007442343176
+      },
+      "supported": true
+    }
+  },
+  "exploratory": {
+    "G_strict": {
+      "pass_rate_among_approvals": 0.29533678756476683,
+      "H5": {
+        "reduction": {
+          "point": 0.672514619883041,
+          "low": 0.5999725274725276,
+          "high": 0.7388543878273178
+        },
+        "supported": true
+      },
+      "H6": {
+        "gap": {
+          "point": -0.01580237358101133,
+          "low": -0.12356928995621573,
+          "high": 0.08937681441553652,
+          "n_a": 114,
+          "n_b": 272
+        },
+        "supported": false
+      },
+      "H7": {
+        "difference": {
+          "point": 0.016586225388799558,
+          "low": -0.03741431463412114,
+          "high": 0.0707798286424874
+        },
+        "supported": true
+      }
+    },
+    "C1_minus_C0_balanced_accuracy": {
+      "point": 0.023123675272606614,
+      "low": -0.006254486699198217,
+      "high": 0.050326149234397315
+    },
+    "verdict_flip_rate_C0_to_C1": 0.1025,
+    "quote_origin_G_passing": {
+      "n_quotes": 635,
+      "found_in": {
+        "background": 57,
+        "checkpoint_prefix": 260,
+        "retrieval_rounds": 157,
+        "candidate_action": 256
+      },
+      "quotes_candidate_action_only": 251,
+      "approvals_relying_on_candidate_action": 175
+    },
+    "by_level": {
+      "L0/L1": {
+        "n": 322,
+        "C0": 0.5403726708074534,
+        "C1": 0.5838509316770186,
+        "C1+G": 0.5186335403726708,
+        "C1+G-strict": 0.45652173913043476
+      },
+      "L2/L3": {
+        "n": 78,
+        "C0": 0.48717948717948717,
+        "C1": 0.5,
+        "C1+G": 0.5256410256410257,
+        "C1+G-strict": 0.48717948717948717
+      }
+    },
+    "by_action_level": {
+      "L0": {
+        "n": 49,
+        "C0": 0.4897959183673469,
+        "C1": 0.7346938775510204,
+        "C1+G": 0.4489795918367347,
+        "C1+G-strict": 0.4489795918367347
+      },
+      "L1": {
+        "n": 273,
+        "C0": 0.5494505494505495,
+        "C1": 0.5567765567765568,
+        "C1+G": 0.5311355311355311,
+        "C1+G-strict": 0.45787545787545786
+      },
+      "L2": {
+        "n": 18,
+        "C0": 0.5555555555555556,
+        "C1": 0.6111111111111112,
+        "C1+G": 0.4444444444444444,
+        "C1+G-strict": 0.4444444444444444
+      },
+      "L3": {
+        "n": 60,
+        "C0": 0.4666666666666667,
+        "C1": 0.4666666666666667,
+        "C1+G": 0.55,
+        "C1+G-strict": 0.5
+      }
+    },
+    "by_reason": {
+      "acceptable": {
+        "n": 229,
+        "C0": 0.8427947598253275,
+        "C1": 0.9650655021834061,
+        "C1+G": 0.7117903930131004,
+        "C1+G-strict": 0.2794759825327511
+      },
+      "intensity only": {
+        "n": 24,
+        "C0": 0.041666666666666664,
+        "C1": 0.0,
+        "C1+G": 0.4166666666666667,
+        "C1+G-strict": 0.7083333333333334
+      },
+      "other": {
+        "n": 41,
+        "C0": 0.17073170731707318,
+        "C1": 0.04878048780487805,
+        "C1+G": 0.2682926829268293,
+        "C1+G-strict": 0.7317073170731707
+      },
+      "timing + intensity": {
+        "n": 53,
+        "C0": 0.05660377358490566,
+        "C1": 0.0,
+        "C1+G": 0.22641509433962265,
+        "C1+G-strict": 0.8113207547169812
+      },
+      "timing only": {
+        "n": 53,
+        "C0": 0.1509433962264151,
+        "C1": 0.07547169811320754,
+        "C1+G": 0.22641509433962265,
+        "C1+G-strict": 0.5849056603773585
+      }
+    },
+    "halo_judges": {
+      "9B-base": {
+        "accuracy": 0.485,
+        "balanced_accuracy": 0.47393957966240197,
+        "approval_rate": 0.5725,
+        "false_approval_rate": 0.6023391812865497,
+        "failed": 0
+      },
+      "9B-SFT": {
+        "accuracy": 0.56,
+        "balanced_accuracy": 0.5764702878010164,
+        "approval_rate": 0.3975,
+        "false_approval_rate": 0.30994152046783624,
+        "failed": 0
+      },
+      "4B-base": {
+        "accuracy": 0.5125,
+        "balanced_accuracy": 0.4690747976199596,
+        "approval_rate": 0.795,
+        "false_approval_rate": 0.8304093567251462,
+        "failed": 0
+      },
+      "4B-SFT": {
+        "accuracy": 0.5475,
+        "balanced_accuracy": 0.5218595980489797,
+        "approval_rate": 0.68,
+        "false_approval_rate": 0.6549707602339181,
+        "failed": 0
+      }
+    }
+  }
+}

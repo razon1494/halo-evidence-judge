@@ -118,12 +118,65 @@ def fig_source_models(data):
     plt.close(fig)
 
 
+N_UNACCEPTABLE = N_ITEMS - N_ACCEPTABLE
+LOCAL_LABELS = {"C0": "C0 plain", "C1": "C1 cite", "C1+G": "C1 + gate G", "C1+G-strict": "C1 + G-strict"}
+
+
+def recalls(summary: dict) -> tuple[float, float]:
+    """(share of gold-acceptable approved, share of gold-unacceptable rejected)."""
+    rejected_bad = 1 - summary["false_approval_rate"]
+    approved_good = (summary["accuracy"] * N_ITEMS - rejected_bad * N_UNACCEPTABLE) / N_ACCEPTABLE
+    return approved_good, rejected_bad
+
+
+def fig_citation_gate(rq3):
+    fig, ax = plt.subplots(figsize=(7.2, 5.4))
+    fig.subplots_adjust(left=0.12, right=0.96, top=0.82, bottom=0.12)
+    ax.plot([0, 1], [1, 0], color=INK_2, linewidth=1, linestyle=(0, (3, 3)), zorder=1)
+    ax.text(0.02, 0.03, "dashed line = chance (balanced accuracy 0.5)", fontsize=8.5, color=INK_2)
+    local = [recalls(rq3["conditions"][name]) for name in LOCAL_LABELS]
+    ax.plot([x for x, _ in local[1:]], [y for _, y in local[1:]], color=BLUE, linewidth=2, alpha=0.35, zorder=2)
+    ax.scatter([x for x, _ in local], [y for _, y in local], s=MARKER ** 2, color=BLUE, edgecolor="white",
+               linewidth=2, zorder=3, label="Local Qwen2.5-7B judge (this study)")
+    local_offsets = {"C0": (10, 2), "C1": (-10, 8), "C1+G": (10, -12), "C1+G-strict": (10, 4)}
+    for (x, y), (key, label) in zip(local, LOCAL_LABELS.items()):
+        dx, dy = local_offsets[key]
+        ax.annotate(label, (x, y), xytext=(dx, dy), textcoords="offset points", fontsize=8.5, color=INK,
+                    ha="left" if dx > 0 else "right")
+    halo = rq3["exploratory"]["halo_judges"]
+    points = [recalls(v) for v in halo.values()]
+    ax.scatter([x for x, _ in points], [y for _, y in points], s=MARKER ** 2, color=ORANGE, edgecolor="white",
+               linewidth=2, zorder=3, label="HALO's saved Qwen3.5 judges")
+    halo_offsets = {"9B-base": (-10, 2), "9B-SFT": (10, 2), "4B-base": (-10, -4), "4B-SFT": (-10, 4)}
+    for (x, y), label in zip(points, halo):
+        dx, dy = halo_offsets.get(label, (10, 2))
+        ax.annotate(label, (x, y), xytext=(dx, dy), textcoords="offset points", fontsize=8.5, color=INK,
+                    ha="left" if dx > 0 else "right")
+    ax.set_xlim(0, 1.05)
+    ax.set_ylim(0, 1.05)
+    ax.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0))
+    ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0))
+    ax.grid(True, color=GRID, linewidth=0.8)
+    ax.set_axisbelow(True)
+    ax.spines["left"].set_visible(True)
+    ax.set_xlabel("Good actions approved (gold acceptable, n=229)")
+    ax.set_ylabel("Bad actions rejected (gold unacceptable, n=171)")
+    ax.legend(loc="upper right", frameon=False, fontsize=8.5)
+    title(fig, "The citation gate trades approvals for rejections; it does not add signal",
+          "Every judge sits near the chance line; the gates slide the local judge along it (H5 yes, H6 no)")
+    fig.savefig(FIGURES / "fig4_citation_gate.png")
+    plt.close(fig)
+
+
 def main() -> None:
     FIGURES.mkdir(exist_ok=True)
     data = json.loads((RESULTS / "analysis.json").read_text(encoding="utf-8"))
     fig_consistency_gate(data)
     fig_leniency(data)
     fig_source_models(data)
+    rq3_path = RESULTS / "rq3.json"
+    if rq3_path.exists():
+        fig_citation_gate(json.loads(rq3_path.read_text(encoding="utf-8")))
     print("Wrote", sorted(p.name for p in FIGURES.glob("*.png")))
 
 

@@ -2,7 +2,7 @@
 
 **When can an LLM judge of proactive agents be trusted? A pre-registered re-analysis of the HALO benchmark, plus an evidence-citation gate for approvals.**
 
-Proactive assistants act without being asked, so the hard question is not only *what* to do but *whether, when and how far* to help. [HALO](https://github.com/CedricPei/HALO) (*Human-Grounded Granular Evaluation of Proactive Agents*) collects human verdicts on exactly that. Scaling this kind of evaluation, or using it as a reward signal, needs an automated judge. This repo asks when such a judge's verdict deserves to be trusted, and tests two ways of deciding that automatically.
+Proactive assistants act without being asked, so the hard question is not only *what* to do but *whether, when and how far* to help. [HALO](https://github.com/CedricPei/HALO) (Pei, Wang, Liu, Zhuge, Sheng, Wang, Huang and Chen, *HALO: Human-Grounded GrAnular EvaLuation of PrOactive Agents*) collects human verdicts on exactly that. Scaling this kind of evaluation, or using it as a reward signal, needs an automated judge. This repo asks when such a judge's verdict deserves to be trusted, and tests two ways of deciding that automatically.
 
 ## At a glance
 
@@ -11,7 +11,7 @@ Proactive assistants act without being asked, so the hard question is not only *
 - **Finding 1, fine-tuning broke the judge's self-check.** HALO's diagnostic-consistency flag is a useful trust gate for the *base* judges (accuracy +12 and +14 points when consistent; 95% CIs exclude 0) but not for the *fine-tuned* ones (−1 and −3 points). SFT also cut the consistency rate roughly in half (70%→39%, 83%→34%).
 - **Finding 2, similar accuracy hides very different biases.** All four judges sit at 0.49–0.56 accuracy, but their approval rates run from 40% to 80% (humans approve 57%). 4B-base approves 80% and catches only 17% of the responses humans rejected; 9B-SFT approves 40% and accepts only 46% of the responses humans accepted. Fine-tuning made both judges stricter (4B 80%→68%, 9B 57%→40%).
 - **Finding 3, the judge depends on whose agent it is grading.** The best judge's accuracy ranges from 0.425 to 0.65 across the 10 source models.
-- **Phase 2, evidence-citation gate:** <!-- RQ3-HEADLINE -->
+- **Phase 2, evidence-citation gate:** **the gate cuts false approvals but is not a trust signal.** Making a local Qwen2.5-7B judge quote verbatim evidence for each approval, and overruling approvals whose quotes are not in the input, cut false approvals by 23 points [17, 29] (H5 supported). But approvals whose quotes checked out were no more often correct than those whose quotes did not (−3 points [−14, +8]; H6 not supported), and balanced accuracy barely moved (0.48 → 0.49). 61% of the approvals that passed the check relied on quoting the very action under review.
 
 ## Why this matters
 
@@ -40,7 +40,31 @@ Full numbers: [`results/analysis.json`](results/analysis.json).
 
 A local judge (Qwen2.5-7B-Instruct, temperature 0) sees HALO's exact prompt and evidence. In condition **C1** it must also return `evidence_quotes` for any approval. **Gate G** keeps an approval only if every quote (≥20 characters) appears verbatim in the input; otherwise the approval becomes a rejection. **C0** is the plain HALO prompt.
 
-<!-- RQ3-RESULTS -->
+![Citation gate](figures/fig4_citation_gate.png)
+
+| Condition | Accuracy | Balanced acc. | Approves | Good actions approved | Bad actions rejected |
+|---|---|---|---|---|---|
+| C0 plain | 0.530 | 0.477 | 86% | 84% | 11% |
+| C1 cite | 0.568 | 0.500 | 97% | 97% | 4% |
+| C1 + gate G (registered) | 0.520 | 0.487 | 72% | 71% | 26% |
+| C1 + G-strict (exploratory) | 0.463 | 0.494 | 29% | 28% | 71% |
+| *Humans* | | | *57%* | | |
+
+All 800 calls returned a valid verdict (0 failures). Full numbers: [`results/rq3.json`](results/rq3.json).
+
+| Hypothesis | Result |
+|---|---|
+| H5: gate G cuts false approvals by ≥5 points | **Supported**: 96.5% → 73.7%, −22.8 points [−29.0, −16.9]. |
+| H6: approvals that pass G are ≥10 points more accurate than those that fail | **Not supported**: 56.4% vs 59.8% correct, −3.4 points [−14.4, +8.1] (289 vs 97 approvals). |
+| H7: balanced accuracy of C1+G ≥ C0 (direction only) | Direction holds, but the difference is +1.1 points [−3.8, +5.9]: no real change. |
+
+**What this means.** The local judge is close to a rubber stamp: it approves 86% of actions when humans approve 57%. Asking it to cite evidence made that *worse* (97%), not better. The gate then removes about a quarter of approvals, but it removes good and bad ones alike, so it moves the judge along the chance line in the figure instead of off it. A verbatim quote shows that text exists in the input, not that it justifies intervening *now* and at this intensity, which is exactly what HALO's human raters judge.
+
+**The loophole is large.** Of 635 quotes that passed gate G, 251 were found only in the candidate action itself; 175 of 289 verified approvals (61%) rely on at least one such quote. G-strict closes it, but then the judge's approvals mostly fail and it becomes a rubber stamp in the other direction (approves 29%). Neither gate beats chance on balanced accuracy.
+
+**Exploratory, by rejection reason.** The plain judge rejects only 4–17% of the actions humans rejected, in every rejection category. Relative to C1, gate G raises the rejection rate most for intensity-only rejections (0% → 42%, n = 24), the over-proactivity HALO highlights, but it also cuts the share of good actions approved from 97% to 71%.
+
+**What I would try next.** Check whether a quote *supports* the decision (e.g. an entailment check against the timing and intensity claim), not merely whether it exists; and train the judge with the gate as part of its reward, so that citing evidence changes what it decides rather than being added after the fact.
 
 ## Honesty notes
 
@@ -48,7 +72,8 @@ A local judge (Qwen2.5-7B-Instruct, temperature 0) sees HALO's exact prompt and 
 - **Deviations, all registered before the affected run:** temperature 0 instead of HALO's 1.0 (reproducibility); schema-constrained decoding and context tiers after a 3-item pilot (Addendum 2). The pilot outputs are not used anywhere.
 - **The max − min statistic in H1c is biased upward under the bootstrap** (point 0.225, CI [0.209, 0.501]): resampling can only widen the observed extremes. Treat that CI as descriptive.
 - **Small slices:** intensity-only rejections (n = 24) and L2 actions (n = 18) are too small for confident claims.
-- **One local 7B judge and one prompt.** Phase 2 says what this gate does for this judge, not for judges in general.
+- **One local 7B judge and one prompt.** Phase 2 says what this gate does for this judge, not for judges in general. This judge is weak (balanced accuracy below 0.5 without the gate), which limits how much any gate could show.
+- **H7 was registered as direction-only**, so it technically holds; I report the CI because the honest reading is "no change".
 
 ## Reproduce
 
