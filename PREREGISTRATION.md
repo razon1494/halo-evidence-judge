@@ -77,3 +77,20 @@ A pilot on the first 3 validation items (outputs discarded, not part of any resu
 2. **Context and hardware.** A 16,384-token context did not fit the 6 GB GPU (the model spilled to CPU, ~2 min/item). Prompts up to 25,000 characters now run at 8,192 tokens with all layers on the GPU; longer prompts run at 16,384. Every response logs Ollama's prompt token count; a prompt within 512 tokens of the context limit counts as truncated and is retried at 16,384. Temperature 0 and seed 20261206 are unchanged.
 
 **New exploratory gate (no hypothesis attached).** In the pilot, one approval passed G by quoting the candidate action itself, i.e. the judge cited the text under review as evidence for it. G is kept exactly as registered and remains the gate for H5–H7. **G-strict** additionally requires every quote to appear in the evidence *without* the candidate action (background, checkpoint prefix, retrieval results). I will report H5–H7 quantities under G-strict as exploratory, along with the share of G-passing approvals that rely on candidate-action quotes.
+
+---
+
+## Addendum 3: post-hoc corrections (written 2026-12-20, after all results were known)
+
+**This addendum is not a pre-registration.** Nothing above was changed. It records checks added after the results were in, because two registered criteria turned out to be too weak to support the conclusions I first drew from them.
+
+1. **H2 did not account for verdict mix.** Raw accuracy rises when a judge approves more, because most actions are acceptable. Consistent predictions are approved more often, so a raw accuracy gap can appear even if the flag carries no information. Check: the same gap on balanced accuracy, and separately among approvals and among rejections.
+2. **H1c had no chance baseline.** The maximum minus the minimum of ten 40-item accuracies is large by chance alone. Check: a permutation test that shuffles source-model labels (5,000 shuffles).
+3. **H5 had no random baseline.** Any gate that overrules approvals lowers the false-approval rate. Check: the reduction expected from overruling the same share of approvals at random.
+4. **Gate G rejected some real quotes.** A line break in a quote did not match its escaped form in the input. Check: H6 with formatting differences forgiven. The registered gate is unchanged.
+5. **H1b had the same verdict-mix problem in principle.** Check: the L2/L3 minus L0/L1 gap on balanced accuracy.
+6. **More data.** The H1c and H2 checks also run on HALO's saved v1 and v3 judge runs (800 items each). Gaps are not reported for groups smaller than 10. CIs resample the HALO environment rather than the scenario, because scenarios within an environment share a user and background.
+
+**Timestamps.** The commits above were made locally, and the GitHub repository was created after the final results commit. The registered order therefore rests on my local Git history and cannot be verified independently.
+
+Results: `results/robustness.json`. Code: `src/halo_judge/robustness.py`, `scripts/run_robustness.py`.

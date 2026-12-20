@@ -1,4 +1,4 @@
-"""Draw the README / research-note figures from results/analysis.json (and results/rq3.json if present)."""
+"""Draw the README / research-note figures from results/analysis.json, robustness.json and rq3.json."""
 from __future__ import annotations
 
 import json
@@ -41,23 +41,29 @@ def title(fig, text, subtitle):
     fig.text(0.02, 0.905, subtitle, ha="left", va="top", fontsize=9.5, color=INK_2)
 
 
-def fig_consistency_gate(data):
-    h2 = data["H2"]["per_judge"]
-    fig, ax = plt.subplots(figsize=(7.2, 3.4))
-    fig.subplots_adjust(left=0.13, right=0.78, top=0.70, bottom=0.17)
-    consistent = [h2[j]["accuracy_consistent"] for j in JUDGES]
-    inconsistent = [h2[j]["accuracy_inconsistent"] for j in JUDGES]
-    dumbbell(ax, JUDGES, consistent, inconsistent, ["Diagnostics consistent", "Diagnostics inconsistent"], [BLUE, ORANGE])
-    for y, judge in enumerate(JUDGES):
-        d = h2[judge]["difference"]
-        ax.text(1.02, y, f"{d['point']:+.2f}  [{d['low']:+.2f}, {d['high']:+.2f}]\n{h2[judge]['consistency_rate']:.0%} consistent",
-                transform=ax.get_yaxis_transform(), va="center", fontsize=8.5, color=INK_2)
-    ax.text(1.02, -0.62, "gap  [95% CI]", transform=ax.get_yaxis_transform(), fontsize=8.5, color=INK_2, fontweight="bold")
-    ax.set_xlim(0.35, 0.60)
-    ax.set_xlabel("Verdict accuracy vs. human gold (400 items)")
-    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, frameon=False, fontsize=9)
-    title(fig, "Fine-tuning broke the judge's self-consistency signal",
-          "HALO's consistency check flags wrong verdicts for base judges, not for SFT judges (H2)")
+def fig_consistency_gate(robustness):
+    """Raw accuracy gap next to the gap that verdict mix cannot produce, for every complete run."""
+    runs = {name: r["consistency"] for name, r in robustness["runs"].items() if r["consistency"]["raw_accuracy_gap"]}
+    fig, ax = plt.subplots(figsize=(7.2, 4.8))
+    fig.subplots_adjust(left=0.16, right=0.96, top=0.76, bottom=0.12)
+    ax.axvline(0, color=INK_2, linewidth=1, linestyle=(0, (3, 3)), zorder=1)
+    series = [("raw_accuracy_gap", "Raw accuracy gap", BLUE, -0.16),
+              ("balanced_accuracy_gap", "Balanced-accuracy gap (verdict mix removed)", ORANGE, 0.16)]
+    for key, label, color, offset in series:
+        for y, report in enumerate(runs.values()):
+            gap = report[key]
+            ax.plot([gap["low"] * 100, gap["high"] * 100], [y + offset] * 2, color=color, linewidth=2, alpha=0.45, zorder=2)
+            ax.scatter([gap["point"] * 100], [y + offset], s=MARKER ** 2, color=color, edgecolor="white", linewidth=2,
+                       zorder=3, label=label if y == 0 else None)
+    ax.set_yticks(range(len(runs)), [name.replace("/", "  ") for name in runs])
+    ax.invert_yaxis()
+    ax.tick_params(axis="y", length=0)
+    ax.xaxis.grid(True, color=GRID, linewidth=0.8)
+    ax.set_axisbelow(True)
+    ax.set_xlabel("Consistent minus inconsistent verdicts, points (95% CI)")
+    ax.legend(loc="lower center", bbox_to_anchor=(0.45, 1.0), ncol=2, frameon=False, fontsize=9)
+    title(fig, "The consistency flag's gains come mostly from verdict mix",
+          "Once approval rates are accounted for, no run shows a clear gain")
     fig.savefig(FIGURES / "fig1_consistency_gate.png")
     plt.close(fig)
 
@@ -79,41 +85,33 @@ def fig_leniency(data):
     ax.set_xlabel("Share of items the judge got right")
     ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, frameon=False, fontsize=9)
     title(fig, "Similar accuracy, very different biases",
-          "Approval rates run from 40% to 80% (humans approve 57%); fine-tuning made both judges stricter")
+          "Approval rates run from 40% to 80% on the 400 validation items (humans approve 57%)")
     fig.savefig(FIGURES / "fig2_leniency.png")
     plt.close(fig)
 
 
-def exact(value: float) -> str:
-    return f"{value:.3f}".rstrip("0").rstrip(".")
-
-
-def fig_source_models(data):
-    best = data["H1"]["h1c"]["best_judge"]
-    by_model = data["H1"]["per_judge"][best]["by_source_model"]
-    ranked = sorted(by_model.items(), key=lambda kv: kv[1]["accuracy"], reverse=True)
-    names = [name for name, _ in ranked]
-    values = [row["accuracy"] for _, row in ranked]
-    overall = data["H1"]["per_judge"][best]["overall_accuracy"]
-    fig, ax = plt.subplots(figsize=(7.2, 4.0))
-    fig.subplots_adjust(left=0.30, right=0.95, top=0.80, bottom=0.14)
-    ax.axvline(overall, color=INK_2, linewidth=1, linestyle=(0, (3, 3)), zorder=1)
-    ax.text(overall, -0.9, f"overall {overall:.2f}", ha="center", fontsize=8.5, color=INK_2)
-    for y, value in enumerate(values):
-        ax.plot([0.35, value], [y, y], color=GRID, linewidth=2, zorder=1)
-        ax.scatter([value], [y], s=MARKER ** 2, color=BLUE, edgecolor="white", linewidth=2, zorder=3)
-    ax.text(values[0] + 0.01, 0, exact(values[0]), va="center", fontsize=8.5, color=INK)
-    ax.text(values[-1] + 0.01, len(values) - 1, exact(values[-1]), va="center", fontsize=8.5, color=INK)
-    ax.set_yticks(range(len(names)), names)
+def fig_source_models(robustness):
+    """Max-min accuracy across the 10 source models, against shuffled model labels."""
+    runs = {name: r["source_model_spread"] for name, r in robustness["runs"].items()}
+    fig, ax = plt.subplots(figsize=(7.2, 4.4))
+    fig.subplots_adjust(left=0.24, right=0.86, top=0.76, bottom=0.13)
+    for y, spread in enumerate(runs.values()):
+        ax.plot([0, spread["null_95th"] * 100], [y, y], color=GRID, linewidth=9, solid_capstyle="butt", zorder=1,
+                label="Chance range (up to 95th percentile)" if y == 0 else None)
+        ax.plot([spread["null_mean"] * 100] * 2, [y - 0.24, y + 0.24], color=INK_2, linewidth=2, zorder=2,
+                label="Chance average" if y == 0 else None)
+        ax.scatter([spread["observed"] * 100], [y], s=MARKER ** 2, color=BLUE, edgecolor="white", linewidth=2, zorder=3,
+                   label="Observed" if y == 0 else None)
+        ax.text(1.03, y, f"{spread['p_value']:.2f}", transform=ax.get_yaxis_transform(), va="center", fontsize=9, color=INK)
+    ax.text(1.03, -0.75, "p", transform=ax.get_yaxis_transform(), fontsize=8.5, color=INK_2, fontweight="bold")
+    ax.set_yticks(range(len(runs)), [name.replace("/", "  ") for name in runs])
     ax.invert_yaxis()
     ax.tick_params(axis="y", length=0)
-    ax.set_xlim(0.35, 0.72)
-    ax.xaxis.grid(True, color=GRID, linewidth=0.8)
-    ax.set_axisbelow(True)
-    ax.set_xlabel("Verdict accuracy (40 responses per source model)")
-    gap_points = (values[0] - values[-1]) * 100
-    title(fig, f"One judge ({best}), a {gap_points:.1f}-point accuracy spread across agents",
-          "Accuracy on responses written by each of HALO's 10 source models (H1c)")
+    ax.set_xlim(0, 40)
+    ax.set_xlabel("Best minus worst source model, accuracy points")
+    ax.legend(loc="lower center", bbox_to_anchor=(0.36, 1.0), ncol=3, frameon=False, fontsize=8.5)
+    title(fig, "Accuracy spread across source models is mostly chance",
+          "Shuffling the model labels gives spreads this large in 8 of 9 runs (H1c)")
     fig.savefig(FIGURES / "fig3_source_models.png")
     plt.close(fig)
 
@@ -163,7 +161,7 @@ def fig_citation_gate(rq3):
     ax.set_ylabel("Bad actions rejected (gold unacceptable, n=171)")
     ax.legend(loc="upper right", frameon=False, fontsize=8.5)
     title(fig, "The citation gate trades approvals for rejections; it does not add signal",
-          "Every judge sits near the chance line; the gates slide the local judge along it (H5 yes, H6 no)")
+          "The gates slide the local judge along the chance line; only 9B-SFT sits clearly above it")
     fig.savefig(FIGURES / "fig4_citation_gate.png")
     plt.close(fig)
 
@@ -171,12 +169,12 @@ def fig_citation_gate(rq3):
 def main() -> None:
     FIGURES.mkdir(exist_ok=True)
     data = json.loads((RESULTS / "analysis.json").read_text(encoding="utf-8"))
-    fig_consistency_gate(data)
+    robustness = json.loads((RESULTS / "robustness.json").read_text(encoding="utf-8"))
+    rq3 = json.loads((RESULTS / "rq3.json").read_text(encoding="utf-8"))
+    fig_consistency_gate(robustness)
     fig_leniency(data)
-    fig_source_models(data)
-    rq3_path = RESULTS / "rq3.json"
-    if rq3_path.exists():
-        fig_citation_gate(json.loads(rq3_path.read_text(encoding="utf-8")))
+    fig_source_models(robustness)
+    fig_citation_gate(rq3)
     print("Wrote", sorted(p.name for p in FIGURES.glob("*.png")))
 
 

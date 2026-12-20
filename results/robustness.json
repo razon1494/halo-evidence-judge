@@ -1,0 +1,581 @@
+{
+  "runs": {
+    "v4/9B-base": {
+      "consistency": {
+        "n": 400,
+        "accuracy": 0.485,
+        "always_approve_accuracy": 0.5725,
+        "balanced_accuracy": {
+          "point": 0.47393957966240197,
+          "low": 0.42528169596494514,
+          "high": 0.5183979532925912
+        },
+        "approval_rate": 0.5725,
+        "consistency_rate": 0.705,
+        "approval_rate_consistent": 0.8014184397163121,
+        "approval_rate_inconsistent": 0.025423728813559324,
+        "raw_accuracy_gap": {
+          "point": 0.12297151099891818,
+          "low": 0.016495885259005926,
+          "high": 0.2265803214342395
+        },
+        "balanced_accuracy_gap": {
+          "point": 0.00808120733021922,
+          "low": -0.040925952731026234,
+          "high": 0.05454988336622005
+        },
+        "gap_among_approvals": null,
+        "gap_among_rejections": {
+          "point": -0.03369565217391307,
+          "low": -0.18427616327206495,
+          "high": 0.10069154185533477
+        },
+        "cells": {
+          "approve_consistent": {
+            "n": 226,
+            "accuracy": 0.5575221238938053
+          },
+          "approve_inconsistent": {
+            "n": 3,
+            "accuracy": 0.0
+          },
+          "reject_consistent": {
+            "n": 56,
+            "accuracy": 0.375
+          },
+          "reject_inconsistent": {
+            "n": 115,
+            "accuracy": 0.40869565217391307
+          }
+        }
+      },
+      "source_model_spread": {
+        "observed": 0.22499999999999998,
+        "null_mean": 0.24210500000000001,
+        "null_95th": 0.35000000000000003,
+        "p_value": 0.670865826834633
+      }
+    },
+    "v4/4B-base": {
+      "consistency": {
+        "n": 400,
+        "accuracy": 0.5125,
+        "always_approve_accuracy": 0.5725,
+        "balanced_accuracy": {
+          "point": 0.4690747976199596,
+          "low": 0.4300160905738657,
+          "high": 0.5120886925506402
+        },
+        "approval_rate": 0.795,
+        "consistency_rate": 0.83,
+        "approval_rate_consistent": 0.9337349397590361,
+        "approval_rate_inconsistent": 0.11764705882352941,
+        "raw_accuracy_gap": {
+          "point": 0.13908575478384128,
+          "low": 0.006113840360786399,
+          "high": 0.27424557410666417
+        },
+        "balanced_accuracy_gap": {
+          "point": -0.034204857030944,
+          "low": -0.11189903990316596,
+          "high": 0.047886337185949895
+        },
+        "gap_among_approvals": null,
+        "gap_among_rejections": {
+          "point": 0.013636363636363669,
+          "low": -0.21821391906679752,
+          "high": 0.25419079912023446
+        },
+        "cells": {
+          "approve_consistent": {
+            "n": 310,
+            "accuracy": 0.5483870967741935
+          },
+          "approve_inconsistent": {
+            "n": 8,
+            "accuracy": 0.75
+          },
+          "reject_consistent": {
+            "n": 22,
+            "accuracy": 0.36363636363636365
+          },
+          "reject_inconsistent": {
+            "n": 60,
+            "accuracy": 0.35
+          }
+        }
+      },
+      "source_model_spread": {
+        "observed": 0.19999999999999996,
+        "null_mean": 0.24166500000000002,
+        "null_95th": 0.35000000000000003,
+        "p_value": 0.8122375524895021
+      }
+    },
+    "v4/9B-SFT": {
+      "consistency": {
+        "n": 400,
+        "accuracy": 0.56,
+        "always_approve_accuracy": 0.5725,
+        "balanced_accuracy": {
+          "point": 0.5764702878010164,
+          "low": 0.5321376331141942,
+          "high": 0.6224839994775339
+        },
+        "approval_rate": 0.3975,
+        "consistency_rate": 0.3925,
+        "approval_rate_consistent": 0.5095541401273885,
+        "approval_rate_inconsistent": 0.32510288065843623,
+        "raw_accuracy_gap": {
+          "point": -0.009645880841917642,
+          "low": -0.09999999999999998,
+          "high": 0.07955225980739335
+        },
+        "balanced_accuracy_gap": {
+          "point": -0.029885736800630447,
+          "low": -0.1222995832569001,
+          "high": 0.059744515749714365
+        },
+        "gap_among_approvals": {
+          "point": -0.03354430379746831,
+          "low": -0.1571494708994709,
+          "high": 0.09723921911421901
+        },
+        "gap_among_rejections": {
+          "point": -0.05155210643015523,
+          "low": -0.16497511234280715,
+          "high": 0.06595208621950846
+        },
+        "cells": {
+          "approve_consistent": {
+            "n": 80,
+            "accuracy": 0.65
+          },
+          "approve_inconsistent": {
+            "n": 79,
+            "accuracy": 0.6835443037974683
+          },
+          "reject_consistent": {
+            "n": 77,
+            "accuracy": 0.45454545454545453
+          },
+          "reject_inconsistent": {
+            "n": 164,
+            "accuracy": 0.5060975609756098
+          }
+        }
+      },
+      "source_model_spread": {
+        "observed": 0.22500000000000003,
+        "null_mean": 0.23980500000000002,
+        "null_95th": 0.35,
+        "p_value": 0.6556688662267547
+      }
+    },
+    "v4/4B-SFT": {
+      "consistency": {
+        "n": 400,
+        "accuracy": 0.5475,
+        "always_approve_accuracy": 0.5725,
+        "balanced_accuracy": {
+          "point": 0.5218595980489797,
+          "low": 0.47402364158829674,
+          "high": 0.5702754540694525
+        },
+        "approval_rate": 0.68,
+        "consistency_rate": 0.34,
+        "approval_rate_consistent": 0.49264705882352944,
+        "approval_rate_inconsistent": 0.7765151515151515,
+        "raw_accuracy_gap": {
+          "point": -0.027406417112299408,
+          "low": -0.13773605545898854,
+          "high": 0.08728274226046903
+        },
+        "balanced_accuracy_gap": {
+          "point": 0.008337883337883323,
+          "low": -0.09715462678657998,
+          "high": 0.11408806196088443
+        },
+        "gap_among_approvals": {
+          "point": 0.051255915544230146,
+          "low": -0.11689005894408705,
+          "high": 0.20274528199761827
+        },
+        "gap_among_rejections": {
+          "point": -0.05674281503316142,
+          "low": -0.21896407685881375,
+          "high": 0.11819082037365612
+        },
+        "cells": {
+          "approve_consistent": {
+            "n": 67,
+            "accuracy": 0.6268656716417911
+          },
+          "approve_inconsistent": {
+            "n": 205,
+            "accuracy": 0.5756097560975609
+          },
+          "reject_consistent": {
+            "n": 69,
+            "accuracy": 0.43478260869565216
+          },
+          "reject_inconsistent": {
+            "n": 59,
+            "accuracy": 0.4915254237288136
+          }
+        }
+      },
+      "source_model_spread": {
+        "observed": 0.25,
+        "null_mean": 0.24269000000000002,
+        "null_95th": 0.35,
+        "p_value": 0.5150969806038792
+      }
+    },
+    "v3/9B-base": {
+      "consistency": {
+        "n": 800,
+        "accuracy": 0.50875,
+        "always_approve_accuracy": 0.52875,
+        "balanced_accuracy": {
+          "point": 0.5044522201528805,
+          "low": 0.46832627746475514,
+          "high": 0.5404861565952538
+        },
+        "approval_rate": 0.575,
+        "consistency_rate": 0.6675,
+        "approval_rate_consistent": 0.8333333333333334,
+        "approval_rate_inconsistent": 0.05639097744360902,
+        "raw_accuracy_gap": {
+          "point": 0.08069330629945648,
+          "low": 0.00024588541576368443,
+          "high": 0.157874129262925
+        },
+        "balanced_accuracy_gap": {
+          "point": 0.033315841425926807,
+          "low": -0.012039427525254302,
+          "high": 0.08058087912759725
+        },
+        "gap_among_approvals": {
+          "point": 0.13707865168539324,
+          "low": -0.1376676954787637,
+          "high": 0.4617011309579356
+        },
+        "gap_among_rejections": {
+          "point": 0.06992255696315858,
+          "low": -0.07216611353238951,
+          "high": 0.20493616869532139
+        },
+        "cells": {
+          "approve_consistent": {
+            "n": 445,
+            "accuracy": 0.5370786516853933
+          },
+          "approve_inconsistent": {
+            "n": 15,
+            "accuracy": 0.4
+          },
+          "reject_consistent": {
+            "n": 89,
+            "accuracy": 0.5280898876404494
+          },
+          "reject_inconsistent": {
+            "n": 251,
+            "accuracy": 0.4581673306772908
+          }
+        }
+      },
+      "source_model_spread": {
+        "observed": 0.125,
+        "null_mean": 0.1722775,
+        "null_95th": 0.25,
+        "p_value": 0.8974205158968206
+      }
+    },
+    "v3/9B-SFT": {
+      "consistency": {
+        "n": 800,
+        "accuracy": 0.60125,
+        "always_approve_accuracy": 0.52875,
+        "balanced_accuracy": {
+          "point": 0.5966821553762126,
+          "low": 0.5608164463403692,
+          "high": 0.6300051304853144
+        },
+        "approval_rate": 0.585,
+        "consistency_rate": 0.45,
+        "approval_rate_consistent": 0.8472222222222222,
+        "approval_rate_inconsistent": 0.3704545454545455,
+        "raw_accuracy_gap": {
+          "point": 0.08863636363636362,
+          "low": 0.022891616211357383,
+          "high": 0.15501031961501133
+        },
+        "balanced_accuracy_gap": {
+          "point": 0.010511125143298772,
+          "low": -0.04987153150845152,
+          "high": 0.07585148454405145
+        },
+        "gap_among_approvals": {
+          "point": 0.17519863220356025,
+          "low": 0.061993574588779445,
+          "high": 0.2868813213818624
+        },
+        "gap_among_rejections": {
+          "point": -0.07200525106662292,
+          "low": -0.23710340210340203,
+          "high": 0.09104095983867748
+        },
+        "cells": {
+          "approve_consistent": {
+            "n": 305,
+            "accuracy": 0.6721311475409836
+          },
+          "approve_inconsistent": {
+            "n": 163,
+            "accuracy": 0.49693251533742333
+          },
+          "reject_consistent": {
+            "n": 55,
+            "accuracy": 0.5272727272727272
+          },
+          "reject_inconsistent": {
+            "n": 277,
+            "accuracy": 0.5992779783393501
+          }
+        }
+      },
+      "source_model_spread": {
+        "observed": 0.26249999999999996,
+        "null_mean": 0.16750500000000001,
+        "null_95th": 0.23750000000000004,
+        "p_value": 0.02979404119176165
+      }
+    },
+    "v3/GPT-6-sol 4-shot": {
+      "consistency": {
+        "n": 800,
+        "accuracy": 0.64,
+        "always_approve_accuracy": 0.52875,
+        "balanced_accuracy": {
+          "point": 0.638084667431696,
+          "low": 0.6015619511491369,
+          "high": 0.6719972911669972
+        },
+        "approval_rate": 0.54125,
+        "consistency_rate": 0.99875,
+        "approval_rate_consistent": 0.5406758448060075,
+        "approval_rate_inconsistent": 1.0,
+        "raw_accuracy_gap": null,
+        "balanced_accuracy_gap": null,
+        "gap_among_approvals": null,
+        "gap_among_rejections": null,
+        "cells": {
+          "approve_consistent": {
+            "n": 432,
+            "accuracy": 0.6550925925925926
+          },
+          "approve_inconsistent": {
+            "n": 1,
+            "accuracy": 1.0
+          },
+          "reject_consistent": {
+            "n": 367,
+            "accuracy": 0.6212534059945504
+          },
+          "reject_inconsistent": {
+            "n": 0,
+            "accuracy": null
+          }
+        }
+      },
+      "source_model_spread": {
+        "observed": 0.1625000000000001,
+        "null_mean": 0.16510999999999998,
+        "null_95th": 0.23750000000000004,
+        "p_value": 0.5556888622275545
+      }
+    },
+    "v1/9B-base": {
+      "consistency": {
+        "n": 800,
+        "accuracy": 0.54375,
+        "always_approve_accuracy": 0.5225,
+        "balanced_accuracy": {
+          "point": 0.5381459956411734,
+          "low": 0.49797042554395493,
+          "high": 0.5762113439303794
+        },
+        "approval_rate": 0.62625,
+        "consistency_rate": 0.80625,
+        "approval_rate_consistent": 0.7348837209302326,
+        "approval_rate_inconsistent": 0.17419354838709677,
+        "raw_accuracy_gap": {
+          "point": 0.0422605651412854,
+          "low": -0.05707695118422277,
+          "high": 0.13649799754513023
+        },
+        "balanced_accuracy_gap": {
+          "point": 0.01702002752942422,
+          "low": -0.047253393963145096,
+          "high": 0.07985315127052936
+        },
+        "gap_among_approvals": {
+          "point": -0.04195968120018745,
+          "low": -0.20742997459255125,
+          "high": 0.131238255392717
+        },
+        "gap_among_rejections": {
+          "point": 0.06336805555555558,
+          "low": -0.04838128888046778,
+          "high": 0.16847993509609033
+        },
+        "cells": {
+          "approve_consistent": {
+            "n": 474,
+            "accuracy": 0.5506329113924051
+          },
+          "approve_inconsistent": {
+            "n": 27,
+            "accuracy": 0.5925925925925926
+          },
+          "reject_consistent": {
+            "n": 171,
+            "accuracy": 0.5555555555555556
+          },
+          "reject_inconsistent": {
+            "n": 128,
+            "accuracy": 0.4921875
+          }
+        }
+      },
+      "source_model_spread": {
+        "observed": 0.17500000000000004,
+        "null_mean": 0.17127,
+        "null_95th": 0.25,
+        "p_value": 0.4957008598280344
+      }
+    },
+    "v1/9B-SFT": {
+      "consistency": {
+        "n": 800,
+        "accuracy": 0.61875,
+        "always_approve_accuracy": 0.5225,
+        "balanced_accuracy": {
+          "point": 0.6153272877577094,
+          "low": 0.5794590906823275,
+          "high": 0.6520458888342571
+        },
+        "approval_rate": 0.58125,
+        "consistency_rate": 0.68375,
+        "approval_rate_consistent": 0.8062157221206582,
+        "approval_rate_inconsistent": 0.09486166007905138,
+        "raw_accuracy_gap": {
+          "point": -0.037321791156939454,
+          "low": -0.13981887289653533,
+          "high": 0.056060902108561274
+        },
+        "balanced_accuracy_gap": {
+          "point": 0.017970023100936983,
+          "low": -0.04405036487120307,
+          "high": 0.07525393771303156
+        },
+        "gap_among_approvals": {
+          "point": 0.1281179138321995,
+          "low": -0.09929628759398494,
+          "high": 0.3904929830874414
+        },
+        "gap_among_rejections": {
+          "point": -0.1405207217599077,
+          "low": -0.278656120145341,
+          "high": 0.0013827968598867446
+        },
+        "cells": {
+          "approve_consistent": {
+            "n": 441,
+            "accuracy": 0.6281179138321995
+          },
+          "approve_inconsistent": {
+            "n": 24,
+            "accuracy": 0.5
+          },
+          "reject_consistent": {
+            "n": 106,
+            "accuracy": 0.5188679245283019
+          },
+          "reject_inconsistent": {
+            "n": 229,
+            "accuracy": 0.6593886462882096
+          }
+        }
+      },
+      "source_model_spread": {
+        "observed": 0.16249999999999998,
+        "null_mean": 0.16565749999999999,
+        "null_95th": 0.23750000000000004,
+        "p_value": 0.5604879024195161
+      }
+    }
+  },
+  "excluded_runs": {
+    "v1/9B-base (first pass)": {
+      "missing_verdicts": 27
+    },
+    "v1/9B-SFT (thinking)": {
+      "missing_verdicts": 214
+    }
+  },
+  "scenario_overlap": {
+    "v4_validation_scenarios": 400,
+    "also_in_v4_training": 400
+  },
+  "H1b_balanced_accuracy_gap": {
+    "9B-base": {
+      "point": 0.20697804374274958,
+      "low": 0.1037774182000616,
+      "high": 0.2990750426615153
+    },
+    "9B-SFT": {
+      "point": 0.05213974478680372,
+      "low": -0.0732552115930511,
+      "high": 0.16815229501305648
+    },
+    "4B-base": {
+      "point": 0.06745819539937192,
+      "low": -0.045253641013093565,
+      "high": 0.18894350959882592
+    },
+    "4B-SFT": {
+      "point": 0.01672042554395492,
+      "low": -0.08938340603548738,
+      "high": 0.1319588004797265
+    }
+  },
+  "citation_gate": {
+    "H5_observed_reduction": 0.22807017543859648,
+    "H5_random_overrule_reduction": 0.2424779565494046,
+    "H6_registered_gate": {
+      "point": -0.033924303499447084,
+      "low": -0.160447107841919,
+      "high": 0.0911254049679522,
+      "n_pass": 289,
+      "n_fail": 97
+    },
+    "H6_format_tolerant_gate": {
+      "point": -0.0227046801065649,
+      "low": -0.15982464929695872,
+      "high": 0.11722161881285212,
+      "n_pass": 303,
+      "n_fail": 83
+    },
+    "failed_quotes_by_reason": {
+      "formatting mismatch only": 21,
+      "not in input": 43,
+      "empty or under 20 characters": 50
+    },
+    "H6_power": {
+      "power": 0.39912926262739806,
+      "minimum_detectable_gap_80": 0.16428083420601908
+    }
+  }
+}
